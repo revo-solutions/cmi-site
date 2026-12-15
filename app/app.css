@@ -63,37 +63,41 @@ dialog {
   max-width: none;
   max-height: none;
   height: 100dvh;
-  padding: max(.5rem, env(safe-area-inset-top)) 0 calc(2rem + env(safe-area-inset-bottom));
+  padding: 0;
   border: 0;
   background: black;
   color: white;
 }
-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 body:has(dialog[open]) { overflow: hidden; }
-.acoes, .progresso {
+video { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+.progresso {
+  position: absolute;
+  inset: auto 0 calc(2rem + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .5rem;
-  width: min(100%, 42rem);
+  width: min(94%, 42rem);
   margin: auto;
-  padding: .25rem max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  padding: .25rem 1rem;
+  border-radius: 1.25rem;
+  background: #160f18db;
+  font-variant-numeric: tabular-nums;
 }
-.acoes { flex-wrap: wrap; padding-bottom: .6rem; }
-.tela { position: relative; cursor: pointer; }
-video { display: block; width: 100%; height: 100%; object-fit: contain; }
-.tela span {
-  position: absolute;
+#alternar {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   padding: .8rem 1.4rem;
-  background: #1f1a1ef5;
+  background: #1f1a1ee6;
   border-radius: 2rem;
-  font-weight: bold;
-  white-space: nowrap;
+}
+dialog:not(.controles):not(:has(#alternar:focus-visible, input:focus-visible)) :is(#alternar, .progresso) {
+  opacity: 0;
+  pointer-events: none;
 }
 button {
+  position: absolute;
   min-height: 3.25rem;
   padding: .35rem .9rem;
   border-radius: 1rem;
@@ -103,9 +107,14 @@ button {
   font: bold 1.125rem system-ui, sans-serif;
   cursor: pointer;
 }
-#fechar { margin-left: auto; order: 1; color: var(--orchid-dark); background: white; }
+#fechar {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  background: rgb(25 14 24 / 68%);
+  border: 1px solid #ffffffb3;
+  border-radius: 2rem;
+}
 #fechar span { font-size: 1.5em; vertical-align: -.08em; line-height: 1; }
-.progresso { font-variant-numeric: tabular-nums; }
 .progresso input { flex: 1; min-width: 0; height: 3.25rem; accent-color: #e8c3dc; cursor: pointer; }
 .progresso input::-webkit-slider-thumb {
   -webkit-appearance: none;

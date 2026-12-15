@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://centralmelhoridade.com.br/app/capa.jpg">
   <meta property="og:image:alt" content="Maria e seu filho Paulo sorrindo juntos">
   <link rel="stylesheet" href="../estilo.css">
-  <link rel="stylesheet" href="app.css?v=4">
+  <link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <main>
@@ -35,17 +35,12 @@
     <span>Assistir ao vídeo · 55 s</span>
   </a>
   <dialog aria-label="Vídeo da Central Melhor Idade">
-    <div class="acoes">
-      <button type="button" id="fechar" autofocus><span aria-hidden="true">×</span> Fechar</button>
-      <button type="button" id="alternar">Continuar</button>
-    </div>
-    <div class="tela">
-      <video playsinline preload="none" poster="capa.jpg" width="720" height="1280"
+    <button type="button" id="fechar" autofocus><span aria-hidden="true">×</span> Fechar</button>
+    <video playsinline preload="none" poster="capa.jpg" width="720" height="1280"
            aria-label="Maria e Paulo apresentam a Central Melhor Idade. Vídeo com legendas, 55 segundos." src="apresentacao.mp4">
-        <a href="apresentacao.mp4">Assistir ao vídeo com legendas</a>
-      </video>
-      <span aria-hidden="true" hidden>▶ Continuar</span>
-    </div>
+      <a href="apresentacao.mp4">Assistir ao vídeo com legendas</a>
+    </video>
+    <button type="button" id="alternar">Continuar</button>
     <div class="progresso">
       <output aria-live="off">0:00</output>
       <input type="range" aria-label="Posição do vídeo" min="0" max="55" value="0" step="1" disabled>
@@ -76,19 +71,28 @@
   const player = document.querySelector('dialog')
   const start = document.querySelector('.filme')
   const toggle = player.querySelector('#alternar')
-  const resume = player.querySelector('.tela span')
   const seek = player.querySelector('input')
   const elapsed = player.querySelector('output')
 
+  let hideTimer
+  function showControls() {
+    clearTimeout(hideTimer)
+    player.classList.add('controles')
+    if (!video.paused) {
+      hideTimer = setTimeout(() => player.classList.remove('controles'), 3500)
+    }
+  }
   function updateControls() {
     toggle.textContent = video.paused ? 'Continuar' : 'Pausar'
-    resume.hidden = !video.paused
+    if (player.open && (video.paused || player.classList.contains('controles'))) showControls()
   }
   function play() {
     video.play().catch(updateControls)
   }
   function closePlayer() {
     if (!player.open) return
+    clearTimeout(hideTimer)
+    player.classList.remove('controles')
     video.pause()
     player.close()
     if (history.state?.videoOpen) history.back()
@@ -108,13 +112,23 @@
   window.addEventListener('popstate', event => {
     if (!event.state?.videoOpen) closePlayer()
   })
-  toggle.onclick = player.querySelector('.tela').onclick = () => video.paused ? play() : video.pause()
+  toggle.onclick = () => video.paused ? play() : video.pause()
+  video.onclick = () => {
+    if (video.paused) play()
+    else if (player.classList.contains('controles')) player.classList.remove('controles')
+    else showControls()
+  }
   video.onplay = video.onpause = updateControls
   video.onloadedmetadata = () => {
     seek.max = Math.floor(video.duration)
     seek.disabled = false
   }
-  seek.oninput = () => { video.currentTime = Number(seek.value) }
+  seek.onpointerdown = () => clearTimeout(hideTimer)
+  seek.onpointerup = seek.onpointercancel = showControls
+  seek.oninput = () => {
+    video.currentTime = Number(seek.value)
+    if (!seek.matches(':active')) showControls()
+  }
   video.ontimeupdate = () => {
     const seconds = Math.floor(video.currentTime)
     seek.value = seconds
