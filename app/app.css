@@ -3,14 +3,14 @@ main {
   max-width: 68rem;
   padding: clamp(1.5rem, 5vw, 4rem) 5%;
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   align-items: center;
   gap: 4rem;
 }
-.intro img { max-width: 72%; height: auto; }
+.intro img { max-width: 72%; width: 13rem; height: auto; }
 h1 {
   margin: .7em 0 .4em;
-  font: bold clamp(2rem, 5vw, 3.6rem)/1.06 Georgia, serif;
+  font: bold clamp(2rem, 5vw, 3.25rem)/1.06 Georgia, serif;
   letter-spacing: -.04em;
 }
 em { color: var(--orchid); }
@@ -33,27 +33,43 @@ p { color: var(--graphite); margin: 0; }
 .intro span { display: block; font-size: 1rem; color: var(--graphite); }
 .filme {
   position: relative;
-  width: min(100%, 21rem);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   margin: auto;
-  border-radius: 2rem;
-  box-shadow: 0 1.4rem 3rem #4e1f4126;
+  border-radius: 1.5rem;
+  background: linear-gradient(transparent 46%, #210b20c9), url(capa.jpg) center 37% / cover;
+  box-shadow: 0 1rem 2rem #4e1f4120;
+  color: white;
 }
-video { display: block; width: 100%; height: auto; border-radius: inherit; background: var(--orchid-dark); }
+.filme svg { filter: drop-shadow(0 2px 8px #210b2070); }
+.filme:hover svg { transform: scale(1.08); }
+.filme span { position: absolute; bottom: 6%; font-weight: bold; text-shadow: 0 1px 4px black; }
+dialog {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: black;
+}
+body:has(dialog[open]) { overflow: hidden; }
+video { display: block; width: 100%; height: 100%; object-fit: contain; }
 button {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  border-radius: inherit;
-  background: linear-gradient(transparent 42%, #21101ec9);
-  border: 0;
+  top: max(1rem, env(safe-area-inset-top));
+  right: 1rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #21101ecd;
+  border: 1px solid white;
   color: white;
-  font: bold 1.25rem/1.6 system-ui, sans-serif;
+  font-size: 2rem;
   cursor: pointer;
-  padding: 64% .5rem 0;
 }
-button svg { display: block; margin: 0 auto .7rem; }
-button:hover svg { transform: scale(1.08); }
-small { display: block; font-weight: 400; }
 :focus-visible { outline: 4px solid #2f6420; outline-offset: 4px; }
 section {
   grid-column: 1 / -1;
@@ -67,9 +83,12 @@ section svg { width: 2rem; stroke: #3f7a2a; stroke-width: 1.7; stroke-linecap: r
 h2 { margin: .35rem 0; }
 @media (max-width: 48rem) {
   main, section { grid-template-columns: 100%; gap: 1.75rem; }
+  main { padding-top: 1rem; gap: 1.15rem; }
   .intro { text-align: center; }
+  h1 { margin: .4em 0 .3em; }
+  .filme { max-width: 30rem; }
   .intro p { margin: auto; font-size: 1.125rem; }
-  .intro img { width: 12rem; }
-  .baixar { margin-top: 1.25rem; }
+  .intro img { width: 10rem; }
+  .baixar { margin: .9rem 0 .3rem; padding: .75rem 1rem; }
   section { padding-block: 2rem; }
 }
