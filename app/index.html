@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central Melhor Idade · Conheça o aplicativo</title>
+  <meta name="description" content="Lembretes de remédios, artigos, telefones úteis e pedidos de ajuda. Conheça a Central Melhor Idade e baixe para Android.">
+  <link rel="canonical" href="https://centralmelhoridade.com.br/app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://centralmelhoridade.com.br/app/">
+  <meta property="og:title" content="Central Melhor Idade · Mesmo de longe, sempre por perto.">
+  <meta property="og:description" content="Conheça a história de Maria e Paulo e veja como o aplicativo aproxima a família pelo WhatsApp.">
+  <meta property="og:image" content="https://centralmelhoridade.com.br/app/capa.jpg">
+  <meta property="og:image:alt" content="Maria e seu filho Paulo sorrindo juntos">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <div class="intro">
+    <a href="../"><img src="logo.svg" width="254" height="72" alt="Central Melhor Idade"></a>
+    <h1>Mesmo de longe,<br><em>sempre por perto.</em></h1>
+    <p>Organize seus horários, lembre de tomar os remédios e escolha o que compartilhar com a família.</p>
+    <a class="baixar" href="https://play.google.com/store/apps/details?id=com.revosolutions.cmi">
+      <svg aria-hidden="true" width="30" height="32" viewBox="0 0 30 32" fill="currentColor">
+        <path d="M2 2L16 16 2 30Z M4 1L22 11 17.5 14.5Z M4 31L22 21 17.5 17.5Z M19 16L23.7 12 29 15Q30 16 29 17L23.7 20Z"/>
+      </svg>
+      Baixar na Google Play
+    </a>
+    <span>Em breve na App Store para iPhone</span>
+  </div>
+  <div class="filme">
+    <video controls playsinline preload="none" poster="capa.jpg" width="720" height="1280"
+           aria-label="Maria e Paulo apresentam a Central Melhor Idade. Vídeo com legendas, 55 segundos." src="apresentacao.mp4">
+      <a href="apresentacao.mp4">Assistir ao vídeo com legendas</a>
+    </video>
+    <button hidden type="button">
+      <svg aria-hidden="true" viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="32" fill="white"/><path d="M25 18L46 32 25 46Z" fill="#7E3369"/></svg>
+      Assistir ao vídeo <small>55 segundos · Com legendas</small>
+    </button>
+  </div>
+  <section aria-label="Recursos do aplicativo">
+    <div>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 20q2 3 4 0"/></svg>
+      <h2>Lembretes</h2>
+      <p>O celular avisa na hora do remédio. Toque em “Tomei” para registrar a dose, mesmo sem internet.</p>
+    </div>
+    <div>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
+      <h2>Artigos e telefones</h2>
+      <p>Leia dicas para o dia a dia e encontre telefones úteis e serviços de emergência em um só lugar.</p>
+    </div>
+    <div>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16a10 9 0 1 1 5 4l-6 2Z M8 10h8m-8 4h5"/></svg>
+      <h2>SOS e WhatsApp</h2>
+      <p>Peça ajuda por ligação ou SMS. Com o Premium, seu contato recebe o SOS e avisos pelo WhatsApp sem instalar o app.</p>
+    </div>
+  </section>
+</main>
+<footer><a href="../">Central Melhor Idade</a> · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos de uso</a></footer>
+<script>
+  const video = document.querySelector('video')
+  const start = document.querySelector('button')
+  function showCover() {
+    video.controls = false
+    start.hidden = false
+  }
+  start.onclick = () => {
+    start.hidden = true
+    video.controls = true
+    video.focus()
+    video.play().catch(() => { start.hidden = true })
+  }
+  video.onended = () => {
+    video.load()
+    showCover()
+  }
+  showCover()
+</script>
+</body>
+</html>

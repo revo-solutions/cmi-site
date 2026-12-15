@@ -1,0 +1,75 @@
+body { background: linear-gradient(150deg, white 5%, var(--orchid-light) 55%, white); }
+main {
+  max-width: 68rem;
+  padding: clamp(1.5rem, 5vw, 4rem) 5%;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+.intro img { max-width: 72%; height: auto; }
+h1 {
+  margin: .7em 0 .4em;
+  font: bold clamp(2rem, 5vw, 3.6rem)/1.06 Georgia, serif;
+  letter-spacing: -.04em;
+}
+em { color: var(--orchid); }
+p { color: var(--graphite); margin: 0; }
+.intro p { font-size: 1.25rem; max-width: 26rem; }
+.baixar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: .95rem 1.4rem;
+  margin: 1.6rem 0 .5rem;
+  background: var(--orchid);
+  border-radius: 1rem;
+  text-decoration: none;
+  font-weight: 700;
+  color: white;
+}
+.baixar:hover { background: var(--orchid-dark); }
+.intro span { display: block; font-size: 1rem; color: var(--graphite); }
+.filme {
+  position: relative;
+  width: min(100%, 21rem);
+  margin: auto;
+  border-radius: 2rem;
+  box-shadow: 0 1.4rem 3rem #4e1f4126;
+}
+video { display: block; width: 100%; height: auto; border-radius: inherit; background: var(--orchid-dark); }
+button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(transparent 42%, #21101ec9);
+  border: 0;
+  color: white;
+  font: bold 1.25rem/1.6 system-ui, sans-serif;
+  cursor: pointer;
+  padding: 64% .5rem 0;
+}
+button svg { display: block; margin: 0 auto .7rem; }
+button:hover svg { transform: scale(1.08); }
+small { display: block; font-weight: 400; }
+:focus-visible { outline: 4px solid #2f6420; outline-offset: 4px; }
+section {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  border-top: 1px solid var(--divider);
+  padding-top: 2.5rem;
+}
+section svg { width: 2rem; stroke: #3f7a2a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+h2 { margin: .35rem 0; }
+@media (max-width: 48rem) {
+  main, section { grid-template-columns: 100%; gap: 1.75rem; }
+  .intro { text-align: center; }
+  .intro p { margin: auto; font-size: 1.125rem; }
+  .intro img { width: 12rem; }
+  .baixar { margin-top: 1.25rem; }
+  section { padding-block: 2rem; }
+}
