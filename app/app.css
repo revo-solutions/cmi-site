@@ -39,10 +39,21 @@ p { color: var(--graphite); margin: 0; }
   aspect-ratio: 16 / 9;
   margin: auto;
   border-radius: 1.5rem;
-  background: linear-gradient(transparent 46%, #210b20c9), url(capa.jpg) center 37% / cover;
+  background: var(--orchid-dark);
   box-shadow: 0 1rem 2rem #4e1f4120;
   color: white;
 }
+.filme img, .filme::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center 37%;
+}
+.filme::after { content: ""; background: linear-gradient(transparent 46%, #210b20c9); }
+.filme svg, .filme span { z-index: 1; }
 .filme svg { filter: drop-shadow(0 2px 8px #210b2070); }
 .filme:hover svg { transform: scale(1.08); }
 .filme span { position: absolute; bottom: 6%; font-weight: bold; text-shadow: 0 1px 4px black; }
