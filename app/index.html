@@ -3,40 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Central Melhor Idade · Conheça o aplicativo</title>
-  <meta name="description" content="Lembretes de remédios, artigos, telefones úteis e pedidos de ajuda. Conheça a Central Melhor Idade e baixe para Android.">
+  <title>Lembrete de remédio com aviso à família · Central Melhor Idade</title>
+  <meta name="description" content="App grátis que avisa a hora do remédio, com letras grandes e SOS. No Premium, a família recebe avisos pelo WhatsApp sem instalar nada.">
   <link rel="canonical" href="https://centralmelhoridade.com.br/app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://centralmelhoridade.com.br/app/">
   <meta property="og:title" content="Central Melhor Idade · Mesmo de longe, sempre por perto.">
   <meta property="og:description" content="Conheça a história de Maria e Paulo e veja como o aplicativo aproxima a família pelo WhatsApp.">
   <meta property="og:image" content="https://centralmelhoridade.com.br/app/capa.jpg">
+  <meta property="og:image:width" content="720">
+  <meta property="og:image:height" content="1280">
   <meta property="og:image:alt" content="Maria e seu filho Paulo sorrindo juntos">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="../favicon.png">
   <link rel="stylesheet" href="../estilo.css">
-  <link rel="stylesheet" href="app.css?v=5">
+  <link rel="stylesheet" href="app.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "Central Melhor Idade",
+        "url": "https://centralmelhoridade.com.br/app/",
+        "description": "App grátis que avisa a hora do remédio, com letras grandes e SOS. No Premium, a família recebe avisos pelo WhatsApp sem instalar nada.",
+        "operatingSystem": "Android",
+        "applicationCategory": "HealthApplication",
+        "inLanguage": "pt-BR",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.revosolutions.cmi",
+        "publisher": {
+          "@id": "https://centralmelhoridade.com.br/#organizacao"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Conheça a Central Melhor Idade",
+        "description": "Maria e Paulo mostram os lembretes de remédio, o resumo do dia pelo WhatsApp e o pedido de ajuda.",
+        "thumbnailUrl": "https://centralmelhoridade.com.br/app/capa.jpg",
+        "contentUrl": "https://centralmelhoridade.com.br/app/apresentacao.mp4",
+        "uploadDate": "2026-12-15T05:36:01Z",
+        "duration": "PT55S",
+        "inLanguage": "pt-BR"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 <main>
   <div class="intro">
     <a href="../"><img src="logo.svg" width="254" height="72" alt="Central Melhor Idade"></a>
-    <h1>Mesmo de longe,<br><em>sempre por perto.</em></h1>
-    <p>Lembretes para você. Avisos pelo WhatsApp para a família.</p>
-    <a class="baixar" href="https://play.google.com/store/apps/details?id=com.revosolutions.cmi">
+    <p class="slogan">Mesmo de longe,<br><em>sempre por perto.</em></p>
+    <h1>App de lembrete de remédio para idosos, com a família por perto</h1>
+    <a class="baixar" href="https://play.google.com/store/apps/details?id=com.revosolutions.cmi&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dapp">
       <svg aria-hidden="true" width="30" height="32" viewBox="0 0 30 32" fill="currentColor">
         <path d="M2 2L16 16 2 30Z M4 1L22 11 17.5 14.5Z M4 31L22 21 17.5 17.5Z M19 16L23.7 12 29 15Q30 16 29 17L23.7 20Z"/>
       </svg>
       Baixar na Google Play
     </a>
-    <span>Em breve na App Store para iPhone</span>
+    <span>Grátis para Android. Em breve para iPhone.</span>
   </div>
-  <a class="filme" href="apresentacao.mp4" aria-label="Assistir ao vídeo com legendas, 55 segundos">
-    <img src="capa.jpg" alt="" width="720" height="1280" fetchpriority="high">
+  <a class="filme" href="apresentacao.mp4" aria-label="Assistir ao vídeo · 55 s, com legendas">
+    <img src="capa.webp" alt="" width="720" height="1280" fetchpriority="high">
     <svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="32" fill="white"/><path d="M25 18L46 32 25 46Z" fill="#7E3369"/></svg>
     <span>Assistir ao vídeo · 55 s</span>
   </a>
   <dialog aria-label="Vídeo da Central Melhor Idade">
     <button type="button" id="fechar" autofocus><span aria-hidden="true">×</span> Fechar</button>
-    <video playsinline preload="none" poster="capa.jpg" width="720" height="1280"
+    <video playsinline preload="none" poster="capa.webp" width="720" height="1280"
            aria-label="Maria e Paulo apresentam a Central Melhor Idade. Vídeo com legendas, 55 segundos." src="apresentacao.mp4">
       <a href="apresentacao.mp4">Assistir ao vídeo com legendas</a>
     </video>
@@ -47,23 +86,110 @@
       <span>0:55</span>
     </div>
   </dialog>
-  <section aria-label="Recursos do aplicativo">
+  <section aria-labelledby="como-funciona">
+    <h2 id="como-funciona">Como funciona o lembrete de remédio</h2>
+    <ol class="passos">
+    <li>
+      <img src="tela-remedios.webp" alt="Tela Remédios, com a lista de remédios, as doses e os horários" width="560" height="994" loading="lazy">
+      <h3>1. Cadastre os remédios</h3>
+      <p>Escreva o nome, a dose, os horários e os dias da semana. Um filho ou neto pode ajudar nessa parte.</p>
+    </li>
+    <li>
+      <img src="tela-tomei.webp" alt="Tela Hora do remédio, com o horário em números grandes e o botão Tomei" width="560" height="994" loading="lazy">
+      <h3>2. Toque em “Tomei”</h3>
+      <p>Na hora certa, o celular toca e mostra o remédio em letras grandes. Um toque registra a dose.</p>
+    </li>
+    <li>
+      <img src="tela-familia.webp" alt="Tela Premium, com o que o contato de confiança recebe pelo WhatsApp" width="560" height="994" loading="lazy">
+      <h3>3. A família fica por perto</h3>
+      <p>Com o Premium, seu contato de confiança recebe um resumo todo dia às 20h, pelo WhatsApp.</p>
+    </li>
+    </ol>
+  </section>
+  <section aria-labelledby="recursos">
+    <h2 id="recursos">Um aplicativo para o dia a dia de quem tem mais de 60 anos</h2>
+    <div class="recursos">
     <div>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 20q2 3 4 0"/></svg>
-      <h2>Lembretes</h2>
-      <p>O celular avisa na hora do remédio. Toque em “Tomei” para registrar a dose, mesmo sem internet.</p>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16a10 9 0 1 1 5 4l-6 2Z M8 10h8m-8 4h5"/></svg>
+      <h3>SOS com localização</h3>
+      <p>Peça ajuda por ligação ou por SMS, com o mapa de onde você está. No Premium, o pedido também chega no WhatsApp do seu contato.</p>
+    </div>
+    <div>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6Z M9 11h7m-7 4h7m-7 4h4"/></svg>
+      <h3>Relatório para a consulta</h3>
+      <p>Mostre ao médico a lista dos remédios em uso. No Premium, leve um PDF com as doses registradas, dia a dia.</p>
+    </div>
+    <div>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M8 14q4 4 8 0 M9 9v1m6-1v1"/></svg>
+      <h3>Como você está hoje?</h3>
+      <p>Uma pergunta por dia: bem, mais ou menos ou mal. No Premium, a resposta vai no resumo da noite para a família.</p>
     </div>
     <div>
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
-      <h2>Artigos e telefones</h2>
-      <p>Leia dicas para o dia a dia e encontre telefones úteis e serviços de emergência em um só lugar.</p>
+      <h3>Artigos e telefones úteis</h3>
+      <p>Dicas fáceis de ler e os números de emergência e de saúde, como SAMU e Bombeiros, com um toque para ligar.</p>
     </div>
     <div>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16a10 9 0 1 1 5 4l-6 2Z M8 10h8m-8 4h5"/></svg>
-      <h2>SOS e WhatsApp</h2>
-      <p>Peça ajuda por ligação ou SMS. Com o Premium, seu contato recebe o SOS e avisos pelo WhatsApp sem instalar o app.</p>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19 8 5l6 14M4 14h8M15 19l3.500-8 3.500 8m-6-3h5"/></svg>
+      <h3>Letras e botões grandes</h3>
+      <p>O texto cresce junto com a letra do celular. O app também funciona com o leitor de tela TalkBack.</p>
+    </div>
+    <div>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 20q2 3 4 0"/></svg>
+      <h3>Funciona sem internet</h3>
+      <p>Os lembretes tocam e o “Tomei” registra a dose mesmo sem conexão e com o app fechado.</p>
+    </div>
     </div>
   </section>
+  <section aria-labelledby="planos">
+    <h2 id="planos">Quanto custa</h2>
+    <div class="planos">
+      <div>
+        <h3>Grátis</h3>
+        <ul>
+          <li>Lembretes, “Tomei” e histórico</li>
+          <li>Lista de remédios para a consulta</li>
+          <li>SOS por ligação e SMS</li>
+          <li>Artigos e telefones úteis</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Premium</h3>
+        <p><strong>R$ 14,90 por mês</strong> ou R$ 119,90 por ano, no Brasil</p>
+        <ul>
+          <li>Resumo do dia para a família, pelo WhatsApp</li>
+          <li>Aviso quando não recebemos a confirmação de um remédio</li>
+          <li>SOS pelo WhatsApp, com a localização</li>
+          <li>Relatório em PDF para a consulta</li>
+        </ul>
+        <p>A assinatura renova sozinha. Você cancela quando quiser, pela Google Play.</p>
+      </div>
+    </div>
+  </section>
+  <section class="perguntas" aria-labelledby="perguntas">
+    <h2 id="perguntas">Perguntas frequentes</h2>
+    <h3>A família precisa instalar o aplicativo?</h3>
+    <p>Não. Com o Premium, seu contato de confiança manda uma mensagem pronta pelo WhatsApp e passa a receber os avisos por lá. Ele pode responder PARAR a qualquer momento.</p>
+    <h3>O que acontece se eu não marcar o remédio?</h3>
+    <p>Depois de 1 hora, a dose fica “Sem confirmação”. No Premium, a família recebe um aviso de que não recebemos a confirmação, o que não quer dizer que o remédio não foi tomado. Se o celular estiver há horas sem conexão, a dose aparece só no resumo do dia.</p>
+    <h3>A família vê todos os meus remédios?</h3>
+    <p>Você decide. Dá para deixar de compartilhar qualquer remédio e retirar o acesso do contato quando quiser.</p>
+    <h3>O lembrete funciona sem internet?</h3>
+    <p>Sim. O lembrete toca e a dose fica registrada no celular. Os avisos para a família saem quando houver conexão.</p>
+    <h3>Tem para iPhone?</h3>
+    <p>Em breve, na App Store. Hoje o app está disponível para Android, na Google Play.</p>
+    <h3>O app substitui o médico?</h3>
+    <p>Não. Ele ajuda você a lembrar dos horários e a registrar as doses. Siga sempre a orientação do seu médico.</p>
+  </section>
+  <div class="final">
+    <p class="slogan">Mesmo de longe, <em>sempre por perto.</em></p>
+    <a class="baixar" href="https://play.google.com/store/apps/details?id=com.revosolutions.cmi&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dapp">
+      <svg aria-hidden="true" width="30" height="32" viewBox="0 0 30 32" fill="currentColor">
+        <path d="M2 2L16 16 2 30Z M4 1L22 11 17.5 14.5Z M4 31L22 21 17.5 17.5Z M19 16L23.7 12 29 15Q30 16 29 17L23.7 20Z"/>
+      </svg>
+      Baixar na Google Play
+    </a>
+  </div>
 </main>
 <footer><a href="../">Central Melhor Idade</a> · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos de uso</a></footer>
 <script>
